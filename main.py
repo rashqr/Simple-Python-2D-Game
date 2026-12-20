@@ -15,6 +15,17 @@ main = True
 
 
 # OBJECTS
+class Player(pygame.sprite.Sprite):
+    def __init__(self):
+        pygame.sprite.Sprite.__init__(self)
+        self.images = []
+        for i in range(1, 7):
+            img = pygame.image.load(
+                os.path.join("images", f"player_walk_{i}.png")
+            ).convert_alpha()
+        self.images.append(img)
+        self.image = self.images[0]
+        self.rect = self.image.get_rect()
 
 
 # SETTING
@@ -24,6 +35,11 @@ world = pygame.display.set_mode([worldx, worldy])
 backdrop = pygame.image.load(os.path.join("images", "stage.jpeg")).convert()
 backdrop = pygame.transform.smoothscale(backdrop, (worldx, worldy))
 backdropbox = world.get_rect()
+player = Player()
+player.rect.x = 0
+player.rect.y = 0
+player_list = pygame.sprite.Group()
+player_list.add(player)
 
 
 # MAIN LOOP
@@ -45,6 +61,6 @@ while main:
                     main = False
 
     world.blit(backdrop, backdropbox)
-
+    player_list.draw(world)
     pygame.display.flip()
     clock.tick(fps)
