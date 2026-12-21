@@ -23,7 +23,7 @@ class Player(pygame.sprite.Sprite):
             img = pygame.image.load(
                 os.path.join("images", f"player_walk_{i}.png")
             ).convert_alpha()
-        self.images.append(img)
+            self.images.append(img)
         self.image = self.images[0]
         self.rect = self.image.get_rect()
 
@@ -32,7 +32,7 @@ class Player(pygame.sprite.Sprite):
 clock = pygame.time.Clock()
 pygame.init()
 world = pygame.display.set_mode([worldx, worldy])
-backdrop = pygame.image.load(os.path.join("images", "stage.jpeg")).convert()
+backdrop = pygame.image.load(os.path.join("images", "stage_v2.jpeg")).convert()
 backdrop = pygame.transform.smoothscale(backdrop, (worldx, worldy))
 backdropbox = world.get_rect()
 player = Player()
@@ -45,6 +45,7 @@ player_list.add(player)
 # MAIN LOOP
 while main:
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             pygame.quit()
             try:
@@ -53,6 +54,21 @@ while main:
                 main = False
 
         if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT or event.key == ord("a"):
+                print("left")
+            if event.key == pygame.K_RIGHT or event.key == ord("d"):
+                print("right")
+            if (
+                event.key == pygame.K_UP
+                or event.key == ord("w")
+                or event.key == pygame.K_SPACE
+            ):
+                print("jump")
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_LEFT or event.key == ord("a"):
+                print("left stop")
+            if event.key == pygame.K_RIGHT or event.key == ord("d"):
+                print("right stop")
             if event.key == ord("q"):
                 pygame.quit()
                 try:
