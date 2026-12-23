@@ -11,7 +11,7 @@ import os
 worldx = 960
 worldy = 720
 fps = 60
-ani = 4
+ani = 8
 main = True
 
 
@@ -80,10 +80,10 @@ backdrop = pygame.transform.smoothscale(backdrop, (worldx, worldy))
 backdropbox = world.get_rect()
 player = Player()
 player.rect.x = 0
-player.rect.y = 0
+player.rect.y = 542
 player_list = pygame.sprite.Group()
 player_list.add(player)
-steps = 10
+steps = 3
 
 
 # MAIN LOOP
