@@ -6,6 +6,8 @@
 import pygame
 import sys
 import os
+from player import Player
+from enemy import Enemy
 
 # VARIABLES
 worldx = 960
@@ -15,70 +17,6 @@ ani = 8
 main = True
 
 
-# OBJECTS
-class Player(pygame.sprite.Sprite):
-    def __init__(self):
-        pygame.sprite.Sprite.__init__(self)
-        self.movex = 0
-        self.movey = 0
-        self.frame = 0
-        self.images = []
-        sprite_scale = 3
-        self.facing_right = True
-        for i in range(1, 5):
-            img = pygame.image.load(
-                os.path.join("images", "ginger", f"walk_{i}.png")
-            ).convert_alpha()
-            img = pygame.transform.scale(
-                img, (img.get_width() * sprite_scale, img.get_height() * sprite_scale)
-            )
-            self.images.append(img)
-
-        idle = pygame.image.load(
-            os.path.join("images", "ginger", "idle.png")
-        ).convert_alpha()
-        self.idle_image = pygame.transform.scale(
-            idle, (idle.get_width() * sprite_scale, idle.get_height() * sprite_scale)
-        )
-
-        self.image = self.idle_image
-        self.rect = self.image.get_rect()
-
-    def control(self, x, y):
-        self.movex += x
-        self.movey += y
-
-    def update(self):
-        self.rect.x = self.rect.x + self.movex
-        self.rect.y = self.rect.y + self.movey
-        # Right
-        if self.movex > 0:
-            self.facing_right = True
-            self.frame += 1
-            if self.frame >= len(self.images) * ani:
-                self.frame = 0
-            self.image = self.images[self.frame // ani]
-        # Left
-        elif self.movex < 0:
-            self.facing_right = False
-            self.frame += 1
-            if self.frame >= len(self.images) * ani:
-                self.frame = 0
-            self.image = pygame.transform.flip(
-                self.images[self.frame // ani], True, False
-            )
-        else:
-            self.frame = 0
-            if self.facing_right:
-                self.image = self.idle_image
-            else:
-                self.image = pygame.transform.flip(self.idle_image, True, False)
-
-
-# class Enemy(pygame.srite.Sprite):
-#     def __init__(self):
-
-
 # SETTING
 clock = pygame.time.Clock()
 pygame.init()
@@ -86,15 +24,16 @@ world = pygame.display.set_mode([worldx, worldy])
 backdrop = pygame.image.load(os.path.join("images", "stage_v2.jpeg")).convert()
 backdrop = pygame.transform.smoothscale(backdrop, (worldx, worldy))
 backdropbox = world.get_rect()
-player = Player()
+player = Player(ani=ani)
 player.rect.x = 60
 player.rect.bottom = 640
 player_list = pygame.sprite.Group()
 player_list.add(player)
 steps = 2
-# enemy = Enemy()
+enemy1 = Enemy(500, 613, os.path.join("slime", "Individual Sprites"), "slime", 4, ani=ani)
 
-
+enemy_list = pygame.sprite.Group()
+enemy_list.add(enemy1)
 
 # MAIN LOOP
 while main:
@@ -133,7 +72,8 @@ while main:
 
     world.blit(backdrop, backdropbox)
     player.update()
-    # enemy.update()
+    enemy_list.update()
     player_list.draw(world)
+    enemy_list.draw(world)
     pygame.display.flip()
     clock.tick(fps)
